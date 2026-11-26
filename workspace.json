@@ -1,0 +1,1236 @@
+{
+  "configuration" : { },
+  "description" : "Модель C4 інформаційної системи управління реабілітаційним центром хижих птахів з протезуванням (ЛР № 8)",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedDate" : "2026-11-26T15:24:34Z",
+  "model" : {
+    "deploymentNodes" : [ {
+      "containerInstances" : [ {
+        "containerId" : "11",
+        "environment" : "Production",
+        "id" : "73",
+        "instanceId" : 1,
+        "properties" : {
+          "structurizr.dsl.identifier" : "webInst"
+        },
+        "relationships" : [ {
+          "description" : "Викликає REST API з токеном сесії",
+          "destinationId" : "77",
+          "id" : "78",
+          "linkedRelationshipId" : "45",
+          "sourceId" : "73",
+          "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Завантажує SPA й надсилає запити до API",
+          "destinationId" : "76",
+          "id" : "87",
+          "sourceId" : "73",
+          "tags" : "Relationship",
+          "technology" : "HTTPS, порт 443"
+        } ],
+        "tags" : "Container Instance"
+      } ],
+      "environment" : "Production",
+      "id" : "72",
+      "instances" : "1",
+      "name" : "Робоче місце працівника",
+      "properties" : {
+        "structurizr.dsl.identifier" : "d6fd9add-9704-4440-8da4-50899dfae9a9"
+      },
+      "tags" : "Element,Deployment Node",
+      "technology" : "ПК або планшет, веб-браузер"
+    }, {
+      "children" : [ {
+        "children" : [ {
+          "containerInstances" : [ {
+            "containerId" : "27",
+            "environment" : "Production",
+            "id" : "81",
+            "instanceId" : 1,
+            "properties" : {
+              "structurizr.dsl.identifier" : "dbInst"
+            },
+            "tags" : "Container Instance"
+          } ],
+          "environment" : "Production",
+          "id" : "80",
+          "instances" : "1",
+          "name" : "СКБД",
+          "properties" : {
+            "structurizr.dsl.identifier" : "05316fbb-8464-44c6-bf26-8e6586de89ad"
+          },
+          "tags" : "Element,Deployment Node",
+          "technology" : "MySQL 8 Community Server (Docker-контейнер)"
+        } ],
+        "containerInstances" : [ {
+          "containerId" : "12",
+          "environment" : "Production",
+          "id" : "77",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "apiInst"
+          },
+          "relationships" : [ {
+            "description" : "Читає й записує дані",
+            "destinationId" : "81",
+            "id" : "82",
+            "linkedRelationshipId" : "46",
+            "sourceId" : "77",
+            "technology" : "SQL/TCP"
+          } ],
+          "tags" : "Container Instance"
+        }, {
+          "containerId" : "26",
+          "environment" : "Production",
+          "id" : "79",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "schedulerInst"
+          },
+          "relationships" : [ {
+            "description" : "Читає залишки й терміни придатності, створює дамп БД",
+            "destinationId" : "81",
+            "id" : "83",
+            "linkedRelationshipId" : "49",
+            "sourceId" : "79",
+            "technology" : "SQL/TCP"
+          }, {
+            "description" : "Зберігає щоденну резервну копію",
+            "destinationId" : "85",
+            "id" : "86",
+            "linkedRelationshipId" : "50",
+            "sourceId" : "79",
+            "technology" : "S3 API/HTTPS"
+          } ],
+          "tags" : "Container Instance"
+        } ],
+        "environment" : "Production",
+        "id" : "75",
+        "infrastructureNodes" : [ {
+          "description" : "TLS, роздача файлів SPA, маршрутизація /api",
+          "environment" : "Production",
+          "id" : "76",
+          "name" : "Зворотний проксі",
+          "properties" : {
+            "structurizr.dsl.identifier" : "proxy"
+          },
+          "relationships" : [ {
+            "description" : "Передає запити до API",
+            "destinationId" : "77",
+            "id" : "88",
+            "sourceId" : "76",
+            "tags" : "Relationship",
+            "technology" : "HTTP, порт 8000"
+          } ],
+          "tags" : "Element,Infrastructure Node",
+          "technology" : "nginx"
+        } ],
+        "instances" : "1",
+        "name" : "Віртуальний сервер",
+        "properties" : {
+          "structurizr.dsl.identifier" : "74617a3f-b50e-49ca-bf38-6e8ebb45aeef"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "Ubuntu Server 24.04 LTS, Docker Engine"
+      }, {
+        "containerInstances" : [ {
+          "containerId" : "28",
+          "environment" : "Production",
+          "id" : "85",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "backupInst"
+          },
+          "tags" : "Container Instance"
+        } ],
+        "environment" : "Production",
+        "id" : "84",
+        "instances" : "1",
+        "name" : "Об'єктне сховище",
+        "properties" : {
+          "structurizr.dsl.identifier" : "13b5afb2-358c-4310-a48a-44bee8353ae4"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "S3-сумісне сховище, окремий регіон"
+      } ],
+      "environment" : "Production",
+      "id" : "74",
+      "instances" : "1",
+      "name" : "Хмарний провайдер",
+      "properties" : {
+        "structurizr.dsl.identifier" : "e547afdd-1a36-4e50-a0a6-3b56db85b785"
+      },
+      "tags" : "Element,Deployment Node",
+      "technology" : "Дата-центр в Україні"
+    } ],
+    "people" : [ {
+      "description" : "Реєструє птахів, фіксує огляди, переглядає прогноз готовності",
+      "id" : "1",
+      "name" : "Ветеринар",
+      "properties" : {
+        "structurizr.dsl.identifier" : "vet"
+      },
+      "relationships" : [ {
+        "description" : "Реєструє птахів і огляди, переглядає прогноз",
+        "destinationId" : "10",
+        "id" : "29",
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Реєструє птахів і огляди, переглядає прогноз",
+        "destinationId" : "11",
+        "id" : "39",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Створює моделі й версії протеза, фіксує примірки",
+      "id" : "2",
+      "name" : "Інженер-протезист",
+      "properties" : {
+        "structurizr.dsl.identifier" : "engineer"
+      },
+      "relationships" : [ {
+        "description" : "Веде версії протезів і примірки",
+        "destinationId" : "10",
+        "id" : "30",
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Веде версії протезів і примірки",
+        "destinationId" : "11",
+        "id" : "40",
+        "sourceId" : "2",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Реєструє тренування й польотні тести, оцінює адаптацію",
+      "id" : "3",
+      "name" : "Реабілітолог",
+      "properties" : {
+        "structurizr.dsl.identifier" : "rehab"
+      },
+      "relationships" : [ {
+        "description" : "Фіксує тренування й польотні тести",
+        "destinationId" : "10",
+        "id" : "31",
+        "sourceId" : "3",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Фіксує тренування й польотні тести",
+        "destinationId" : "11",
+        "id" : "41",
+        "sourceId" : "3",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Веде облік партій матеріалів",
+      "id" : "4",
+      "name" : "Комірник",
+      "properties" : {
+        "structurizr.dsl.identifier" : "storekeeper"
+      },
+      "relationships" : [ {
+        "description" : "Веде облік партій матеріалів",
+        "destinationId" : "10",
+        "id" : "32",
+        "sourceId" : "4",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Веде облік партій матеріалів",
+        "destinationId" : "11",
+        "id" : "42",
+        "sourceId" : "4",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Керує обліковими записами, фіксує рішення комісії, формує звіти",
+      "id" : "5",
+      "name" : "Адміністратор",
+      "properties" : {
+        "structurizr.dsl.identifier" : "admin"
+      },
+      "relationships" : [ {
+        "description" : "Керує обліковими записами, фіксує рішення комісії",
+        "destinationId" : "10",
+        "id" : "33",
+        "sourceId" : "5",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Керує записами, фіксує рішення комісії",
+        "destinationId" : "11",
+        "id" : "43",
+        "sourceId" : "5",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Переглядає зведену статистику центру",
+      "id" : "6",
+      "name" : "Керівник центру",
+      "properties" : {
+        "structurizr.dsl.identifier" : "director"
+      },
+      "relationships" : [ {
+        "description" : "Переглядає зведену статистику",
+        "destinationId" : "10",
+        "id" : "34",
+        "sourceId" : "6",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Переглядає зведену статистику",
+        "destinationId" : "11",
+        "id" : "44",
+        "sourceId" : "6",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Отримує звіт про рішення щодо птаха (ST-07)",
+      "id" : "7",
+      "name" : "Природоохоронний орган",
+      "properties" : {
+        "structurizr.dsl.identifier" : "authority"
+      },
+      "tags" : "Element,Person,External"
+    } ],
+    "softwareSystems" : [ {
+      "description" : "Повертає 3D-модель протеза за параметрами травми (ES-01)",
+      "documentation" : { },
+      "id" : "8",
+      "name" : "Сервіс 3D-сканування",
+      "properties" : {
+        "structurizr.dsl.identifier" : "scan3d"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Доставляє електронні листи: сповіщення та звіти",
+      "documentation" : { },
+      "id" : "9",
+      "name" : "Поштовий сервіс",
+      "properties" : {
+        "structurizr.dsl.identifier" : "mail"
+      },
+      "relationships" : [ {
+        "description" : "Доставляє сповіщення про нестачу матеріалів",
+        "destinationId" : "4",
+        "id" : "37",
+        "sourceId" : "9",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Доставляє звіт про рішення щодо птаха",
+        "destinationId" : "7",
+        "id" : "38",
+        "sourceId" : "9",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System,External"
+    }, {
+      "containers" : [ {
+        "description" : "Адаптивний інтерфейс для всіх ролей працівників центру",
+        "documentation" : { },
+        "id" : "11",
+        "name" : "Веб-застосунок",
+        "properties" : {
+          "structurizr.dsl.identifier" : "web"
+        },
+        "relationships" : [ {
+          "description" : "Викликає REST API з токеном сесії",
+          "destinationId" : "12",
+          "id" : "45",
+          "sourceId" : "11",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Надсилає запити з токеном сесії",
+          "destinationId" : "13",
+          "id" : "52",
+          "sourceId" : "11",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        } ],
+        "tags" : "Element,Container,Browser",
+        "technology" : "TypeScript, Vue.js (SPA)"
+      }, {
+        "components" : [ {
+          "description" : "Перевіряє сесію та роль працівника (UC-01, FR-16, QR-03)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "13",
+          "name" : "Фільтр автентифікації",
+          "properties" : {
+            "structurizr.dsl.identifier" : "authFilter"
+          },
+          "relationships" : [ {
+            "description" : "Передає перевірений запит",
+            "destinationId" : "14",
+            "id" : "53",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Передає перевірений запит",
+            "destinationId" : "15",
+            "id" : "54",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Передає перевірений запит",
+            "destinationId" : "16",
+            "id" : "55",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Передає перевірений запит",
+            "destinationId" : "17",
+            "id" : "56",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Django middleware"
+        }, {
+          "description" : "Запити щодо моделей і версій протеза (UC-05, UC-06, UC-08)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "14",
+          "name" : "Контролер протезів",
+          "properties" : {
+            "structurizr.dsl.identifier" : "prosthesisCtl"
+          },
+          "relationships" : [ {
+            "description" : "Викликає передачу параметрів",
+            "destinationId" : "18",
+            "id" : "57",
+            "sourceId" : "14",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "DRF ViewSet"
+        }, {
+          "description" : "Запити щодо примірок, тренувань і польотних тестів (UC-07, UC-10 - UC-12)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "15",
+          "name" : "Контролер адаптації",
+          "properties" : {
+            "structurizr.dsl.identifier" : "adaptCtl"
+          },
+          "relationships" : [ {
+            "description" : "Викликає реєстрацію тесту",
+            "destinationId" : "19",
+            "id" : "58",
+            "sourceId" : "15",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "DRF ViewSet"
+        }, {
+          "description" : "Запити щодо прогнозу, фінального рішення та звіту (UC-13 - UC-15)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "16",
+          "name" : "Контролер рішень",
+          "properties" : {
+            "structurizr.dsl.identifier" : "decisionCtl"
+          },
+          "relationships" : [ {
+            "description" : "Викликає фіксацію рішення й звіт",
+            "destinationId" : "20",
+            "id" : "59",
+            "sourceId" : "16",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "DRF ViewSet"
+        }, {
+          "description" : "Запити щодо птахів, оглядів, матеріалів, облікових записів і статистики (UC-02 - UC-04, UC-09, UC-16, UC-17)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "17",
+          "name" : "Контролер обліку",
+          "properties" : {
+            "structurizr.dsl.identifier" : "registryCtl"
+          },
+          "relationships" : [ {
+            "description" : "Викликає облікові операції",
+            "destinationId" : "21",
+            "id" : "60",
+            "sourceId" : "17",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "DRF ViewSet"
+        }, {
+          "description" : "Передає параметри травми до 3D-сервісу, зберігає посилання на модель (UC-06)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "18",
+          "name" : "Керування версіями",
+          "properties" : {
+            "structurizr.dsl.identifier" : "versionMgr"
+          },
+          "relationships" : [ {
+            "description" : "Читає й зберігає версію протеза",
+            "destinationId" : "23",
+            "id" : "62",
+            "sourceId" : "18",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Замовляє 3D-модель через І3DСервіс",
+            "destinationId" : "24",
+            "id" : "67",
+            "sourceId" : "18",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Перевіряє й реєструє польотні тести, формує хронологію (UC-11, UC-12)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "19",
+          "name" : "Керування адаптацією",
+          "properties" : {
+            "structurizr.dsl.identifier" : "adaptMgr"
+          },
+          "relationships" : [ {
+            "description" : "Читає версію, зберігає польотний тест",
+            "destinationId" : "23",
+            "id" : "63",
+            "sourceId" : "19",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Відкриває випадок, фіксує рішення комісії, формує звіт (UC-14, UC-15)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "20",
+          "name" : "Керування рішеннями",
+          "properties" : {
+            "structurizr.dsl.identifier" : "decisionMgr"
+          },
+          "relationships" : [ {
+            "description" : "Запитує прогноз готовності",
+            "destinationId" : "22",
+            "id" : "61",
+            "sourceId" : "20",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Читає й зберігає птаха з рішенням",
+            "destinationId" : "23",
+            "id" : "64",
+            "sourceId" : "20",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Передає звіт через ІПоштовийСервіс",
+            "destinationId" : "25",
+            "id" : "68",
+            "sourceId" : "20",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Реєструє птахів, огляди й партії матеріалів, веде облікові записи, рахує статистику",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "21",
+          "name" : "Керування обліком",
+          "properties" : {
+            "structurizr.dsl.identifier" : "registryMgr"
+          },
+          "relationships" : [ {
+            "description" : "Читає й зберігає облікові дані",
+            "destinationId" : "23",
+            "id" : "66",
+            "sourceId" : "21",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Формує прогноз готовності птаха за польотними тестами (UC-13, FR-12)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "22",
+          "name" : "Сервіс прогнозування",
+          "properties" : {
+            "structurizr.dsl.identifier" : "forecastSvc"
+          },
+          "relationships" : [ {
+            "description" : "Читає тести, зберігає прогноз",
+            "destinationId" : "23",
+            "id" : "65",
+            "sourceId" : "22",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль, scikit-learn"
+        }, {
+          "description" : "Реалізують ІРепозиторійПтахів, ІРепозиторійВерсійПротеза, ІРепозиторійПрогнозів (патерн Repository)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "23",
+          "name" : "Репозиторії MySQL",
+          "properties" : {
+            "structurizr.dsl.identifier" : "repos"
+          },
+          "relationships" : [ {
+            "description" : "Читає й записує дані",
+            "destinationId" : "27",
+            "id" : "69",
+            "sourceId" : "23",
+            "tags" : "Relationship",
+            "technology" : "SQL/TCP"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Django ORM"
+        }, {
+          "description" : "Реалізує І3DСервіс: перетворює параметри травми у формат постачальника (патерн Adapter)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "24",
+          "name" : "Адаптер 3D-сервісу",
+          "properties" : {
+            "structurizr.dsl.identifier" : "adapter3d"
+          },
+          "relationships" : [ {
+            "description" : "Передає параметри травми",
+            "destinationId" : "8",
+            "id" : "70",
+            "sourceId" : "24",
+            "tags" : "Relationship",
+            "technology" : "JSON/HTTPS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python, requests"
+        }, {
+          "description" : "Реалізує ІПоштовийСервіс: надсилає звіт електронним листом (патерн Adapter)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "25",
+          "name" : "Адаптер пошти",
+          "properties" : {
+            "structurizr.dsl.identifier" : "mailAdapter"
+          },
+          "relationships" : [ {
+            "description" : "Надсилає звіт",
+            "destinationId" : "9",
+            "id" : "71",
+            "sourceId" : "25",
+            "tags" : "Relationship",
+            "technology" : "SMTP/TLS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python, smtplib"
+        } ],
+        "description" : "Логіка прецедентів, автентифікація та розмежування доступу за ролями",
+        "documentation" : { },
+        "id" : "12",
+        "name" : "Серверний API",
+        "properties" : {
+          "structurizr.dsl.identifier" : "api"
+        },
+        "relationships" : [ {
+          "description" : "Читає й записує дані",
+          "destinationId" : "27",
+          "id" : "46",
+          "sourceId" : "12",
+          "tags" : "Relationship",
+          "technology" : "SQL/TCP"
+        }, {
+          "description" : "Передає параметри травми, отримує посилання на 3D-модель",
+          "destinationId" : "8",
+          "id" : "47",
+          "sourceId" : "12",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Надсилає звіт для природоохоронного органу",
+          "destinationId" : "9",
+          "id" : "48",
+          "sourceId" : "12",
+          "tags" : "Relationship",
+          "technology" : "SMTP/TLS"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Python, Django REST Framework"
+      }, {
+        "description" : "Щоденне резервне копіювання БД і перевірка запасів та термінів придатності матеріалів",
+        "documentation" : { },
+        "id" : "26",
+        "name" : "Фоновий планувальник",
+        "properties" : {
+          "structurizr.dsl.identifier" : "scheduler"
+        },
+        "relationships" : [ {
+          "description" : "Читає залишки й терміни придатності, створює дамп БД",
+          "destinationId" : "27",
+          "id" : "49",
+          "sourceId" : "26",
+          "tags" : "Relationship",
+          "technology" : "SQL/TCP"
+        }, {
+          "description" : "Зберігає щоденну резервну копію",
+          "destinationId" : "28",
+          "id" : "50",
+          "sourceId" : "26",
+          "tags" : "Relationship",
+          "technology" : "S3 API/HTTPS"
+        }, {
+          "description" : "Надсилає сповіщення про нестачу матеріалів",
+          "destinationId" : "9",
+          "id" : "51",
+          "sourceId" : "26",
+          "tags" : "Relationship",
+          "technology" : "SMTP/TLS"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Python, APScheduler (фоновий процес)"
+      }, {
+        "description" : "12 таблиць ЛР № 4: птахи, огляди, версії протезів, журнал адаптації, матеріали, прогнози, рішення, користувачі",
+        "documentation" : { },
+        "id" : "27",
+        "name" : "База даних raptor_rehab",
+        "properties" : {
+          "structurizr.dsl.identifier" : "db"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "MySQL 8"
+      }, {
+        "description" : "Щоденні зашифровані копії бази даних",
+        "documentation" : { },
+        "id" : "28",
+        "name" : "Сховище резервних копій",
+        "properties" : {
+          "structurizr.dsl.identifier" : "backup"
+        },
+        "tags" : "Element,Container,Storage",
+        "technology" : "S3-сумісне об'єктне сховище"
+      } ],
+      "description" : "Облік птахів, протезів, адаптації, матеріалів, прогнозів і рішень щодо птахів",
+      "documentation" : { },
+      "id" : "10",
+      "name" : "ІС реабілітаційного центру",
+      "properties" : {
+        "structurizr.dsl.identifier" : "rrc"
+      },
+      "relationships" : [ {
+        "description" : "Передає параметри травми й отримує 3D-модель протеза",
+        "destinationId" : "8",
+        "id" : "35",
+        "sourceId" : "10",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Надсилає сповіщення й звіти",
+        "destinationId" : "9",
+        "id" : "36",
+        "sourceId" : "10",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System"
+    } ]
+  },
+  "name" : "ІС реабілітаційного центру хижих птахів",
+  "properties" : {
+    "structurizr.inspection.error" : "34",
+    "structurizr.dsl" : "d29ya3NwYWNlICLQhtChINGA0LXQsNCx0ZbQu9GW0YLQsNGG0ZbQudC90L7Qs9C+INGG0LXQvdGC0YDRgyDRhdC40LbQuNGFINC/0YLQsNGF0ZbQsiIgItCc0L7QtNC10LvRjCBDNCDRltC90YTQvtGA0LzQsNGG0ZbQudC90L7RlyDRgdC40YHRgtC10LzQuCDRg9C/0YDQsNCy0LvRltC90L3RjyDRgNC10LDQsdGW0LvRltGC0LDRhtGW0LnQvdC40Lwg0YbQtdC90YLRgNC+0Lwg0YXQuNC20LjRhSDQv9GC0LDRhdGW0LIg0Lcg0L/RgNC+0YLQtdC30YPQstCw0L3QvdGP0LwgKNCb0KAg4oSWIDgpIiB7CgogICAgIWltcGxpZWRSZWxhdGlvbnNoaXBzIGZhbHNlCgogICAgbW9kZWwgewogICAgICAgIC8vINCe0YHQvtCx0LggLSDQvtGB0L3QvtCy0L3RliDQsNC60YLQvtGA0Lgg0JvQoCDihJYgNgogICAgICAgIHZldCA9IHBlcnNvbiAi0JLQtdGC0LXRgNC40L3QsNGAIiAi0KDQtdGU0YHRgtGA0YPRlCDQv9GC0LDRhdGW0LIsINGE0ZbQutGB0YPRlCDQvtCz0LvRj9C00LgsINC/0LXRgNC10LPQu9GP0LTQsNGUINC/0YDQvtCz0L3QvtC3INCz0L7RgtC+0LLQvdC+0YHRgtGWIgogICAgICAgIGVuZ2luZWVyID0gcGVyc29uICLQhtC90LbQtdC90LXRgC3Qv9GA0L7RgtC10LfQuNGB0YIiICLQodGC0LLQvtGA0Y7RlCDQvNC+0LTQtdC70ZYg0Lkg0LLQtdGA0YHRltGXINC/0YDQvtGC0LXQt9CwLCDRhNGW0LrRgdGD0ZQg0L/RgNC40LzRltGA0LrQuCIKICAgICAgICByZWhhYiA9IHBlcnNvbiAi0KDQtdCw0LHRltC70ZbRgtC+0LvQvtCzIiAi0KDQtdGU0YHRgtGA0YPRlCDRgtGA0LXQvdGD0LLQsNC90L3RjyDQuSDQv9C+0LvRjNC+0YLQvdGWINGC0LXRgdGC0LgsINC+0YbRltC90Y7RlCDQsNC00LDQv9GC0LDRhtGW0Y4iCiAgICAgICAgc3RvcmVrZWVwZXIgPSBwZXJzb24gItCa0L7QvNGW0YDQvdC40LoiICLQktC10LTQtSDQvtCx0LvRltC6INC/0LDRgNGC0ZbQuSDQvNCw0YLQtdGA0ZbQsNC70ZbQsiIKICAgICAgICBhZG1pbiA9IHBlcnNvbiAi0JDQtNC80ZbQvdGW0YHRgtGA0LDRgtC+0YAiICLQmtC10YDRg9GUINC+0LHQu9GW0LrQvtCy0LjQvNC4INC30LDQv9C40YHQsNC80LgsINGE0ZbQutGB0YPRlCDRgNGW0YjQtdC90L3RjyDQutC+0LzRltGB0ZbRlywg0YTQvtGA0LzRg9GUINC30LLRltGC0LgiCiAgICAgICAgZGlyZWN0b3IgPSBwZXJzb24gItCa0LXRgNGW0LLQvdC40Log0YbQtdC90YLRgNGDIiAi0J/QtdGA0LXQs9C70Y/QtNCw0ZQg0LfQstC10LTQtdC90YMg0YHRgtCw0YLQuNGB0YLQuNC60YMg0YbQtdC90YLRgNGDIgogICAgICAgIGF1dGhvcml0eSA9IHBlcnNvbiAi0J/RgNC40YDQvtC00L7QvtGF0L7RgNC+0L3QvdC40Lkg0L7RgNCz0LDQvSIgItCe0YLRgNC40LzRg9GUINC30LLRltGCINC/0YDQviDRgNGW0YjQtdC90L3RjyDRidC+0LTQviDQv9GC0LDRhdCwIChTVC0wNykiICJFeHRlcm5hbCIKCiAgICAgICAgLy8g0JfQvtCy0L3RltGI0L3RliDRgdC40YHRgtC10LzQuCAtINC00YDRg9Cz0L7RgNGP0LTQvdC40Lkg0LDQutGC0L7RgCDQm9CgIOKEliA2INGC0LAg0L/QvtGI0YLQvtCy0LjQuSDRgdC10YDQstGW0YEKICAgICAgICBzY2FuM2QgPSBzb2Z0d2FyZVN5c3RlbSAi0KHQtdGA0LLRltGBIDNELdGB0LrQsNC90YPQstCw0L3QvdGPIiAi0J/QvtCy0LXRgNGC0LDRlCAzRC3QvNC+0LTQtdC70Ywg0L/RgNC+0YLQtdC30LAg0LfQsCDQv9Cw0YDQsNC80LXRgtGA0LDQvNC4INGC0YDQsNCy0LzQuCAoRVMtMDEpIiAiRXh0ZXJuYWwiCiAgICAgICAgbWFpbCA9IHNvZnR3YXJlU3lzdGVtICLQn9C+0YjRgtC+0LLQuNC5INGB0LXRgNCy0ZbRgSIgItCU0L7RgdGC0LDQstC70Y/RlCDQtdC70LXQutGC0YDQvtC90L3RliDQu9C40YHRgtC4OiDRgdC/0L7QstGW0YnQtdC90L3RjyDRgtCwINC30LLRltGC0LgiICJFeHRlcm5hbCIKCiAgICAgICAgcnJjID0gc29mdHdhcmVTeXN0ZW0gItCG0KEg0YDQtdCw0LHRltC70ZbRgtCw0YbRltC50L3QvtCz0L4g0YbQtdC90YLRgNGDIiAi0J7QsdC70ZbQuiDQv9GC0LDRhdGW0LIsINC/0YDQvtGC0LXQt9GW0LIsINCw0LTQsNC/0YLQsNGG0ZbRlywg0LzQsNGC0LXRgNGW0LDQu9GW0LIsINC/0YDQvtCz0L3QvtC30ZbQsiDRliDRgNGW0YjQtdC90Ywg0YnQvtC00L4g0L/RgtCw0YXRltCyIiB7CiAgICAgICAgICAgIHdlYiA9IGNvbnRhaW5lciAi0JLQtdCxLdC30LDRgdGC0L7RgdGD0L3QvtC6IiAi0JDQtNCw0L/RgtC40LLQvdC40Lkg0ZbQvdGC0LXRgNGE0LXQudGBINC00LvRjyDQstGB0ZbRhSDRgNC+0LvQtdC5INC/0YDQsNGG0ZbQstC90LjQutGW0LIg0YbQtdC90YLRgNGDIiAiVHlwZVNjcmlwdCwgVnVlLmpzIChTUEEpIiAiQnJvd3NlciIKICAgICAgICAgICAgYXBpID0gY29udGFpbmVyICLQodC10YDQstC10YDQvdC40LkgQVBJIiAi0JvQvtCz0ZbQutCwINC/0YDQtdGG0LXQtNC10L3RgtGW0LIsINCw0LLRgtC10L3RgtC40YTRltC60LDRhtGW0Y8g0YLQsCDRgNC+0LfQvNC10LbRg9Cy0LDQvdC90Y8g0LTQvtGB0YLRg9C/0YMg0LfQsCDRgNC+0LvRj9C80LgiICJQeXRob24sIERqYW5nbyBSRVNUIEZyYW1ld29yayIgewogICAgICAgICAgICAgICAgZ3JvdXAgItCo0LDRgCDQv9GA0LXQtNGB0YLQsNCy0LvQtdC90L3RjyIgewogICAgICAgICAgICAgICAgICAgIGF1dGhGaWx0ZXIgPSBjb21wb25lbnQgItCk0ZbQu9GM0YLRgCDQsNCy0YLQtdC90YLQuNGE0ZbQutCw0YbRltGXIiAi0J/QtdGA0LXQstGW0YDRj9GUINGB0LXRgdGW0Y4g0YLQsCDRgNC+0LvRjCDQv9GA0LDRhtGW0LLQvdC40LrQsCAoVUMtMDEsIEZSLTE2LCBRUi0wMykiICJEamFuZ28gbWlkZGxld2FyZSIKICAgICAgICAgICAgICAgICAgICBwcm9zdGhlc2lzQ3RsID0gY29tcG9uZW50ICLQmtC+0L3RgtGA0L7Qu9C10YAg0L/RgNC+0YLQtdC30ZbQsiIgItCX0LDQv9C40YLQuCDRidC+0LTQviDQvNC+0LTQtdC70LXQuSDRliDQstC10YDRgdGW0Lkg0L/RgNC+0YLQtdC30LAgKFVDLTA1LCBVQy0wNiwgVUMtMDgpIiAiRFJGIFZpZXdTZXQiCiAgICAgICAgICAgICAgICAgICAgYWRhcHRDdGwgPSBjb21wb25lbnQgItCa0L7QvdGC0YDQvtC70LXRgCDQsNC00LDQv9GC0LDRhtGW0ZciICLQl9Cw0L/QuNGC0Lgg0YnQvtC00L4g0L/RgNC40LzRltGA0L7Quiwg0YLRgNC10L3Rg9Cy0LDQvdGMINGWINC/0L7Qu9GM0L7RgtC90LjRhSDRgtC10YHRgtGW0LIgKFVDLTA3LCBVQy0xMCAtIFVDLTEyKSIgIkRSRiBWaWV3U2V0IgogICAgICAgICAgICAgICAgICAgIGRlY2lzaW9uQ3RsID0gY29tcG9uZW50ICLQmtC+0L3RgtGA0L7Qu9C10YAg0YDRltGI0LXQvdGMIiAi0JfQsNC/0LjRgtC4INGJ0L7QtNC+INC/0YDQvtCz0L3QvtC30YMsINGE0ZbQvdCw0LvRjNC90L7Qs9C+INGA0ZbRiNC10L3QvdGPINGC0LAg0LfQstGW0YLRgyAoVUMtMTMgLSBVQy0xNSkiICJEUkYgVmlld1NldCIKICAgICAgICAgICAgICAgICAgICByZWdpc3RyeUN0bCA9IGNvbXBvbmVudCAi0JrQvtC90YLRgNC+0LvQtdGAINC+0LHQu9GW0LrRgyIgItCX0LDQv9C40YLQuCDRidC+0LTQviDQv9GC0LDRhdGW0LIsINC+0LPQu9GP0LTRltCyLCDQvNCw0YLQtdGA0ZbQsNC70ZbQsiwg0L7QsdC70ZbQutC+0LLQuNGFINC30LDQv9C40YHRltCyINGWINGB0YLQsNGC0LjRgdGC0LjQutC4IChVQy0wMiAtIFVDLTA0LCBVQy0wOSwgVUMtMTYsIFVDLTE3KSIgIkRSRiBWaWV3U2V0IgogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgZ3JvdXAgItCo0LDRgCDQt9Cw0YHRgtC+0YHRg9C90LrRgyDQuSDQtNC+0LzQtdC90YMiIHsKICAgICAgICAgICAgICAgICAgICB2ZXJzaW9uTWdyID0gY29tcG9uZW50ICLQmtC10YDRg9Cy0LDQvdC90Y8g0LLQtdGA0YHRltGP0LzQuCIgItCf0LXRgNC10LTQsNGUINC/0LDRgNCw0LzQtdGC0YDQuCDRgtGA0LDQstC80Lgg0LTQviAzRC3RgdC10YDQstGW0YHRgywg0LfQsdC10YDRltCz0LDRlCDQv9C+0YHQuNC70LDQvdC90Y8g0L3QsCDQvNC+0LTQtdC70YwgKFVDLTA2KSIgIlB5dGhvbi3QvNC+0LTRg9C70YwiCiAgICAgICAgICAgICAgICAgICAgYWRhcHRNZ3IgPSBjb21wb25lbnQgItCa0LXRgNGD0LLQsNC90L3RjyDQsNC00LDQv9GC0LDRhtGW0ZTRjiIgItCf0LXRgNC10LLRltGA0Y/RlCDQuSDRgNC10ZTRgdGC0YDRg9GUINC/0L7Qu9GM0L7RgtC90ZYg0YLQtdGB0YLQuCwg0YTQvtGA0LzRg9GUINGF0YDQvtC90L7Qu9C+0LPRltGOIChVQy0xMSwgVUMtMTIpIiAiUHl0aG9uLdC80L7QtNGD0LvRjCIKICAgICAgICAgICAgICAgICAgICBkZWNpc2lvbk1nciA9IGNvbXBvbmVudCAi0JrQtdGA0YPQstCw0L3QvdGPINGA0ZbRiNC10L3QvdGP0LzQuCIgItCS0ZbQtNC60YDQuNCy0LDRlCDQstC40L/QsNC00L7Quiwg0YTRltC60YHRg9GUINGA0ZbRiNC10L3QvdGPINC60L7QvNGW0YHRltGXLCDRhNC+0YDQvNGD0ZQg0LfQstGW0YIgKFVDLTE0LCBVQy0xNSkiICJQeXRob24t0LzQvtC00YPQu9GMIgogICAgICAgICAgICAgICAgICAgIHJlZ2lzdHJ5TWdyID0gY29tcG9uZW50ICLQmtC10YDRg9Cy0LDQvdC90Y8g0L7QsdC70ZbQutC+0LwiICLQoNC10ZTRgdGC0YDRg9GUINC/0YLQsNGF0ZbQsiwg0L7Qs9C70Y/QtNC4INC5INC/0LDRgNGC0ZbRlyDQvNCw0YLQtdGA0ZbQsNC70ZbQsiwg0LLQtdC00LUg0L7QsdC70ZbQutC+0LLRliDQt9Cw0L/QuNGB0LgsINGA0LDRhdGD0ZQg0YHRgtCw0YLQuNGB0YLQuNC60YMiICJQeXRob24t0LzQvtC00YPQu9GMIgogICAgICAgICAgICAgICAgICAgIGZvcmVjYXN0U3ZjID0gY29tcG9uZW50ICLQodC10YDQstGW0YEg0L/RgNC+0LPQvdC+0LfRg9Cy0LDQvdC90Y8iICLQpNC+0YDQvNGD0ZQg0L/RgNC+0LPQvdC+0Lcg0LPQvtGC0L7QstC90L7RgdGC0ZYg0L/RgtCw0YXQsCDQt9CwINC/0L7Qu9GM0L7RgtC90LjQvNC4INGC0LXRgdGC0LDQvNC4IChVQy0xMywgRlItMTIpIiAiUHl0aG9uLdC80L7QtNGD0LvRjCwgc2Npa2l0LWxlYXJuIgogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgZ3JvdXAgItCo0LDRgCDRltC90YTRgNCw0YHRgtGA0YPQutGC0YPRgNC4IiB7CiAgICAgICAgICAgICAgICAgICAgcmVwb3MgPSBjb21wb25lbnQgItCg0LXQv9C+0LfQuNGC0L7RgNGW0ZcgTXlTUUwiICLQoNC10LDQu9GW0LfRg9GO0YLRjCDQhtCg0LXQv9C+0LfQuNGC0L7RgNGW0LnQn9GC0LDRhdGW0LIsINCG0KDQtdC/0L7Qt9C40YLQvtGA0ZbQudCS0LXRgNGB0ZbQudCf0YDQvtGC0LXQt9CwLCDQhtCg0LXQv9C+0LfQuNGC0L7RgNGW0LnQn9GA0L7Qs9C90L7Qt9GW0LIgKNC/0LDRgtC10YDQvSBSZXBvc2l0b3J5KSIgIkRqYW5nbyBPUk0iCiAgICAgICAgICAgICAgICAgICAgYWRhcHRlcjNkID0gY29tcG9uZW50ICLQkNC00LDQv9GC0LXRgCAzRC3RgdC10YDQstGW0YHRgyIgItCg0LXQsNC70ZbQt9GD0ZQg0IYzRNCh0LXRgNCy0ZbRgTog0L/QtdGA0LXRgtCy0L7RgNGO0ZQg0L/QsNGA0LDQvNC10YLRgNC4INGC0YDQsNCy0LzQuCDRgyDRhNC+0YDQvNCw0YIg0L/QvtGB0YLQsNGH0LDQu9GM0L3QuNC60LAgKNC/0LDRgtC10YDQvSBBZGFwdGVyKSIgIlB5dGhvbiwgcmVxdWVzdHMiCiAgICAgICAgICAgICAgICAgICAgbWFpbEFkYXB0ZXIgPSBjb21wb25lbnQgItCQ0LTQsNC/0YLQtdGAINC/0L7RiNGC0LgiICLQoNC10LDQu9GW0LfRg9GUINCG0J/QvtGI0YLQvtCy0LjQudCh0LXRgNCy0ZbRgTog0L3QsNC00YHQuNC70LDRlCDQt9Cy0ZbRgiDQtdC70LXQutGC0YDQvtC90L3QuNC8INC70LjRgdGC0L7QvCAo0L/QsNGC0LXRgNC9IEFkYXB0ZXIpIiAiUHl0aG9uLCBzbXRwbGliIgogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgICAgIHNjaGVkdWxlciA9IGNvbnRhaW5lciAi0KTQvtC90L7QstC40Lkg0L/Qu9Cw0L3Rg9Cy0LDQu9GM0L3QuNC6IiAi0KnQvtC00LXQvdC90LUg0YDQtdC30LXRgNCy0L3QtSDQutC+0L/RltGO0LLQsNC90L3RjyDQkdCUINGWINC/0LXRgNC10LLRltGA0LrQsCDQt9Cw0L/QsNGB0ZbQsiDRgtCwINGC0LXRgNC80ZbQvdGW0LIg0L/RgNC40LTQsNGC0L3QvtGB0YLRliDQvNCw0YLQtdGA0ZbQsNC70ZbQsiIgIlB5dGhvbiwgQVBTY2hlZHVsZXIgKNGE0L7QvdC+0LLQuNC5INC/0YDQvtGG0LXRgSkiCiAgICAgICAgICAgIGRiID0gY29udGFpbmVyICLQkdCw0LfQsCDQtNCw0L3QuNGFIHJhcHRvcl9yZWhhYiIgIjEyINGC0LDQsdC70LjRhtGMINCb0KAg4oSWIDQ6INC/0YLQsNGF0LgsINC+0LPQu9GP0LTQuCwg0LLQtdGA0YHRltGXINC/0YDQvtGC0LXQt9GW0LIsINC20YPRgNC90LDQuyDQsNC00LDQv9GC0LDRhtGW0ZcsINC80LDRgtC10YDRltCw0LvQuCwg0L/RgNC+0LPQvdC+0LfQuCwg0YDRltGI0LXQvdC90Y8sINC60L7RgNC40YHRgtGD0LLQsNGH0ZYiICJNeVNRTCA4IiAiRGF0YWJhc2UiCiAgICAgICAgICAgIGJhY2t1cCA9IGNvbnRhaW5lciAi0KHRhdC+0LLQuNGJ0LUg0YDQtdC30LXRgNCy0L3QuNGFINC60L7Qv9GW0LkiICLQqdC+0LTQtdC90L3RliDQt9Cw0YjQuNGE0YDQvtCy0LDQvdGWINC60L7Qv9GW0Zcg0LHQsNC30Lgg0LTQsNC90LjRhSIgIlMzLdGB0YPQvNGW0YHQvdC1INC+0LEn0ZTQutGC0L3QtSDRgdGF0L7QstC40YnQtSIgIlN0b3JhZ2UiCiAgICAgICAgfQoKICAgICAgICAvLyDQoNGW0LLQtdC90YwgMSAtINGB0LjRgdGC0LXQvNC90LjQuSDQutC+0L3RgtC10LrRgdGCICjQsdC10Lcg0YLQtdGF0L3QvtC70L7Qs9GW0LkpCiAgICAgICAgdmV0IC0+IHJyYyAi0KDQtdGU0YHRgtGA0YPRlCDQv9GC0LDRhdGW0LIg0ZYg0L7Qs9C70Y/QtNC4LCDQv9C10YDQtdCz0LvRj9C00LDRlCDQv9GA0L7Qs9C90L7QtyIKICAgICAgICBlbmdpbmVlciAtPiBycmMgItCS0LXQtNC1INCy0LXRgNGB0ZbRlyDQv9GA0L7RgtC10LfRltCyINGWINC/0YDQuNC80ZbRgNC60LgiCiAgICAgICAgcmVoYWIgLT4gcnJjICLQpNGW0LrRgdGD0ZQg0YLRgNC10L3Rg9Cy0LDQvdC90Y8g0Lkg0L/QvtC70YzQvtGC0L3RliDRgtC10YHRgtC4IgogICAgICAgIHN0b3Jla2VlcGVyIC0+IHJyYyAi0JLQtdC00LUg0L7QsdC70ZbQuiDQv9Cw0YDRgtGW0Lkg0LzQsNGC0LXRgNGW0LDQu9GW0LIiCiAgICAgICAgYWRtaW4gLT4gcnJjICLQmtC10YDRg9GUINC+0LHQu9GW0LrQvtCy0LjQvNC4INC30LDQv9C40YHQsNC80LgsINGE0ZbQutGB0YPRlCDRgNGW0YjQtdC90L3RjyDQutC+0LzRltGB0ZbRlyIKICAgICAgICBkaXJlY3RvciAtPiBycmMgItCf0LXRgNC10LPQu9GP0LTQsNGUINC30LLQtdC00LXQvdGDINGB0YLQsNGC0LjRgdGC0LjQutGDIgogICAgICAgIHJyYyAtPiBzY2FuM2QgItCf0LXRgNC10LTQsNGUINC/0LDRgNCw0LzQtdGC0YDQuCDRgtGA0LDQstC80Lgg0Lkg0L7RgtGA0LjQvNGD0ZQgM0Qt0LzQvtC00LXQu9GMINC/0YDQvtGC0LXQt9CwIgogICAgICAgIHJyYyAtPiBtYWlsICLQndCw0LTRgdC40LvQsNGUINGB0L/QvtCy0ZbRidC10L3QvdGPINC5INC30LLRltGC0LgiCiAgICAgICAgbWFpbCAtPiBzdG9yZWtlZXBlciAi0JTQvtGB0YLQsNCy0LvRj9GUINGB0L/QvtCy0ZbRidC10L3QvdGPINC/0YDQviDQvdC10YHRgtCw0YfRgyDQvNCw0YLQtdGA0ZbQsNC70ZbQsiIKICAgICAgICBtYWlsIC0+IGF1dGhvcml0eSAi0JTQvtGB0YLQsNCy0LvRj9GUINC30LLRltGCINC/0YDQviDRgNGW0YjQtdC90L3RjyDRidC+0LTQviDQv9GC0LDRhdCwIgoKICAgICAgICAvLyDQoNGW0LLQtdC90YwgMiAtINC60L7QvdGC0LXQudC90LXRgNC4CiAgICAgICAgdmV0IC0+IHdlYiAi0KDQtdGU0YHRgtGA0YPRlCDQv9GC0LDRhdGW0LIg0ZYg0L7Qs9C70Y/QtNC4LCDQv9C10YDQtdCz0LvRj9C00LDRlCDQv9GA0L7Qs9C90L7QtyIgIkhUVFBTIgogICAgICAgIGVuZ2luZWVyIC0+IHdlYiAi0JLQtdC00LUg0LLQtdGA0YHRltGXINC/0YDQvtGC0LXQt9GW0LIg0ZYg0L/RgNC40LzRltGA0LrQuCIgIkhUVFBTIgogICAgICAgIHJlaGFiIC0+IHdlYiAi0KTRltC60YHRg9GUINGC0YDQtdC90YPQstCw0L3QvdGPINC5INC/0L7Qu9GM0L7RgtC90ZYg0YLQtdGB0YLQuCIgIkhUVFBTIgogICAgICAgIHN0b3Jla2VlcGVyIC0+IHdlYiAi0JLQtdC00LUg0L7QsdC70ZbQuiDQv9Cw0YDRgtGW0Lkg0LzQsNGC0LXRgNGW0LDQu9GW0LIiICJIVFRQUyIKICAgICAgICBhZG1pbiAtPiB3ZWIgItCa0LXRgNGD0ZQg0LfQsNC/0LjRgdCw0LzQuCwg0YTRltC60YHRg9GUINGA0ZbRiNC10L3QvdGPINC60L7QvNGW0YHRltGXIiAiSFRUUFMiCiAgICAgICAgZGlyZWN0b3IgLT4gd2ViICLQn9C10YDQtdCz0LvRj9C00LDRlCDQt9Cy0LXQtNC10L3RgyDRgdGC0LDRgtC40YHRgtC40LrRgyIgIkhUVFBTIgogICAgICAgIHdlYiAtPiBhcGkgItCS0LjQutC70LjQutCw0ZQgUkVTVCBBUEkg0Lcg0YLQvtC60LXQvdC+0Lwg0YHQtdGB0ZbRlyIgIkpTT04vSFRUUFMiCiAgICAgICAgYXBpIC0+IGRiICLQp9C40YLQsNGUINC5INC30LDQv9C40YHRg9GUINC00LDQvdGWIiAiU1FML1RDUCIKICAgICAgICBhcGkgLT4gc2NhbjNkICLQn9C10YDQtdC00LDRlCDQv9Cw0YDQsNC80LXRgtGA0Lgg0YLRgNCw0LLQvNC4LCDQvtGC0YDQuNC80YPRlCDQv9C+0YHQuNC70LDQvdC90Y8g0L3QsCAzRC3QvNC+0LTQtdC70YwiICJKU09OL0hUVFBTIgogICAgICAgIGFwaSAtPiBtYWlsICLQndCw0LTRgdC40LvQsNGUINC30LLRltGCINC00LvRjyDQv9GA0LjRgNC+0LTQvtC+0YXQvtGA0L7QvdC90L7Qs9C+INC+0YDQs9Cw0L3RgyIgIlNNVFAvVExTIgogICAgICAgIHNjaGVkdWxlciAtPiBkYiAi0KfQuNGC0LDRlCDQt9Cw0LvQuNGI0LrQuCDQuSDRgtC10YDQvNGW0L3QuCDQv9GA0LjQtNCw0YLQvdC+0YHRgtGWLCDRgdGC0LLQvtGA0Y7RlCDQtNCw0LzQvyDQkdCUIiAiU1FML1RDUCIKICAgICAgICBzY2hlZHVsZXIgLT4gYmFja3VwICLQl9Cx0LXRgNGW0LPQsNGUINGJ0L7QtNC10L3QvdGDINGA0LXQt9C10YDQstC90YMg0LrQvtC/0ZbRjiIgIlMzIEFQSS9IVFRQUyIKICAgICAgICBzY2hlZHVsZXIgLT4gbWFpbCAi0J3QsNC00YHQuNC70LDRlCDRgdC/0L7QstGW0YnQtdC90L3RjyDQv9GA0L4g0L3QtdGB0YLQsNGH0YMg0LzQsNGC0LXRgNGW0LDQu9GW0LIiICJTTVRQL1RMUyIKCiAgICAgICAgLy8g0KDRltCy0LXQvdGMIDMgLSDQutC+0LzQv9C+0L3QtdC90YLQuCDRgdC10YDQstC10YDQvdC+0LPQviBBUEkKICAgICAgICB3ZWIgLT4gYXV0aEZpbHRlciAi0J3QsNC00YHQuNC70LDRlCDQt9Cw0L/QuNGC0Lgg0Lcg0YLQvtC60LXQvdC+0Lwg0YHQtdGB0ZbRlyIgIkpTT04vSFRUUFMiCiAgICAgICAgYXV0aEZpbHRlciAtPiBwcm9zdGhlc2lzQ3RsICLQn9C10YDQtdC00LDRlCDQv9C10YDQtdCy0ZbRgNC10L3QuNC5INC30LDQv9C40YIiCiAgICAgICAgYXV0aEZpbHRlciAtPiBhZGFwdEN0bCAi0J/QtdGA0LXQtNCw0ZQg0L/QtdGA0LXQstGW0YDQtdC90LjQuSDQt9Cw0L/QuNGCIgogICAgICAgIGF1dGhGaWx0ZXIgLT4gZGVjaXNpb25DdGwgItCf0LXRgNC10LTQsNGUINC/0LXRgNC10LLRltGA0LXQvdC40Lkg0LfQsNC/0LjRgiIKICAgICAgICBhdXRoRmlsdGVyIC0+IHJlZ2lzdHJ5Q3RsICLQn9C10YDQtdC00LDRlCDQv9C10YDQtdCy0ZbRgNC10L3QuNC5INC30LDQv9C40YIiCiAgICAgICAgcHJvc3RoZXNpc0N0bCAtPiB2ZXJzaW9uTWdyICLQktC40LrQu9C40LrQsNGUINC/0LXRgNC10LTQsNGH0YMg0L/QsNGA0LDQvNC10YLRgNGW0LIiCiAgICAgICAgYWRhcHRDdGwgLT4gYWRhcHRNZ3IgItCS0LjQutC70LjQutCw0ZQg0YDQtdGU0YHRgtGA0LDRhtGW0Y4g0YLQtdGB0YLRgyIKICAgICAgICBkZWNpc2lvbkN0bCAtPiBkZWNpc2lvbk1nciAi0JLQuNC60LvQuNC60LDRlCDRhNGW0LrRgdCw0YbRltGOINGA0ZbRiNC10L3QvdGPINC5INC30LLRltGCIgogICAgICAgIHJlZ2lzdHJ5Q3RsIC0+IHJlZ2lzdHJ5TWdyICLQktC40LrQu9C40LrQsNGUINC+0LHQu9GW0LrQvtCy0ZYg0L7Qv9C10YDQsNGG0ZbRlyIKICAgICAgICBkZWNpc2lvbk1nciAtPiBmb3JlY2FzdFN2YyAi0JfQsNC/0LjRgtGD0ZQg0L/RgNC+0LPQvdC+0Lcg0LPQvtGC0L7QstC90L7RgdGC0ZYiCiAgICAgICAgdmVyc2lvbk1nciAtPiByZXBvcyAi0KfQuNGC0LDRlCDQuSDQt9Cx0LXRgNGW0LPQsNGUINCy0LXRgNGB0ZbRjiDQv9GA0L7RgtC10LfQsCIKICAgICAgICBhZGFwdE1nciAtPiByZXBvcyAi0KfQuNGC0LDRlCDQstC10YDRgdGW0Y4sINC30LHQtdGA0ZbQs9Cw0ZQg0L/QvtC70YzQvtGC0L3QuNC5INGC0LXRgdGCIgogICAgICAgIGRlY2lzaW9uTWdyIC0+IHJlcG9zICLQp9C40YLQsNGUINC5INC30LHQtdGA0ZbQs9Cw0ZQg0L/RgtCw0YXQsCDQtyDRgNGW0YjQtdC90L3Rj9C8IgogICAgICAgIGZvcmVjYXN0U3ZjIC0+IHJlcG9zICLQp9C40YLQsNGUINGC0LXRgdGC0LgsINC30LHQtdGA0ZbQs9Cw0ZQg0L/RgNC+0LPQvdC+0LciCiAgICAgICAgcmVnaXN0cnlNZ3IgLT4gcmVwb3MgItCn0LjRgtCw0ZQg0Lkg0LfQsdC10YDRltCz0LDRlCDQvtCx0LvRltC60L7QstGWINC00LDQvdGWIgogICAgICAgIHZlcnNpb25NZ3IgLT4gYWRhcHRlcjNkICLQl9Cw0LzQvtCy0LvRj9GUIDNELdC80L7QtNC10LvRjCDRh9C10YDQtdC3INCGM0TQodC10YDQstGW0YEiCiAgICAgICAgZGVjaXNpb25NZ3IgLT4gbWFpbEFkYXB0ZXIgItCf0LXRgNC10LTQsNGUINC30LLRltGCINGH0LXRgNC10Lcg0IbQn9C+0YjRgtC+0LLQuNC50KHQtdGA0LLRltGBIgogICAgICAgIHJlcG9zIC0+IGRiICLQp9C40YLQsNGUINC5INC30LDQv9C40YHRg9GUINC00LDQvdGWIiAiU1FML1RDUCIKICAgICAgICBhZGFwdGVyM2QgLT4gc2NhbjNkICLQn9C10YDQtdC00LDRlCDQv9Cw0YDQsNC80LXRgtGA0Lgg0YLRgNCw0LLQvNC4IiAiSlNPTi9IVFRQUyIKICAgICAgICBtYWlsQWRhcHRlciAtPiBtYWlsICLQndCw0LTRgdC40LvQsNGUINC30LLRltGCIiAiU01UUC9UTFMiCgogICAgICAgIC8vINCg0L7Qt9Cz0L7RgNGC0LDQvdC90Y8KICAgICAgICBwcm9kID0gZGVwbG95bWVudEVudmlyb25tZW50ICJQcm9kdWN0aW9uIiB7CiAgICAgICAgICAgIGRlcGxveW1lbnROb2RlICLQoNC+0LHQvtGH0LUg0LzRltGB0YbQtSDQv9GA0LDRhtGW0LLQvdC40LrQsCIgIiIgItCf0Jog0LDQsdC+INC/0LvQsNC90YjQtdGCLCDQstC10LEt0LHRgNCw0YPQt9C10YAiIHsKICAgICAgICAgICAgICAgIHdlYkluc3QgPSBjb250YWluZXJJbnN0YW5jZSB3ZWIKICAgICAgICAgICAgfQogICAgICAgICAgICBkZXBsb3ltZW50Tm9kZSAi0KXQvNCw0YDQvdC40Lkg0L/RgNC+0LLQsNC50LTQtdGAIiAiIiAi0JTQsNGC0LAt0YbQtdC90YLRgCDQsiDQo9C60YDQsNGX0L3RliIgewogICAgICAgICAgICAgICAgZGVwbG95bWVudE5vZGUgItCS0ZbRgNGC0YPQsNC70YzQvdC40Lkg0YHQtdGA0LLQtdGAIiAiIiAiVWJ1bnR1IFNlcnZlciAyNC4wNCBMVFMsIERvY2tlciBFbmdpbmUiIHsKICAgICAgICAgICAgICAgICAgICBwcm94eSA9IGluZnJhc3RydWN0dXJlTm9kZSAi0JfQstC+0YDQvtGC0L3QuNC5INC/0YDQvtC60YHRliIgIlRMUywg0YDQvtC30LTQsNGH0LAg0YTQsNC50LvRltCyIFNQQSwg0LzQsNGA0YjRgNGD0YLQuNC30LDRhtGW0Y8gL2FwaSIgIm5naW54IgogICAgICAgICAgICAgICAgICAgIGFwaUluc3QgPSBjb250YWluZXJJbnN0YW5jZSBhcGkKICAgICAgICAgICAgICAgICAgICBzY2hlZHVsZXJJbnN0ID0gY29udGFpbmVySW5zdGFuY2Ugc2NoZWR1bGVyCiAgICAgICAgICAgICAgICAgICAgZGVwbG95bWVudE5vZGUgItCh0JrQkdCUIiAiIiAiTXlTUUwgOCBDb21tdW5pdHkgU2VydmVyIChEb2NrZXIt0LrQvtC90YLQtdC50L3QtdGAKSIgewogICAgICAgICAgICAgICAgICAgICAgICBkYkluc3QgPSBjb250YWluZXJJbnN0YW5jZSBkYgogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIGRlcGxveW1lbnROb2RlICLQntCxJ9GU0LrRgtC90LUg0YHRhdC+0LLQuNGJ0LUiICIiICJTMy3RgdGD0LzRltGB0L3QtSDRgdGF0L7QstC40YnQtSwg0L7QutGA0LXQvNC40Lkg0YDQtdCz0ZbQvtC9IiB7CiAgICAgICAgICAgICAgICAgICAgYmFja3VwSW5zdCA9IGNvbnRhaW5lckluc3RhbmNlIGJhY2t1cAogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgICAgIHdlYkluc3QgLT4gcHJveHkgItCX0LDQstCw0L3RgtCw0LbRg9GUIFNQQSDQuSDQvdCw0LTRgdC40LvQsNGUINC30LDQv9C40YLQuCDQtNC+IEFQSSIgIkhUVFBTLCDQv9C+0YDRgiA0NDMiCiAgICAgICAgICAgIHByb3h5IC0+IGFwaUluc3QgItCf0LXRgNC10LTQsNGUINC30LDQv9C40YLQuCDQtNC+IEFQSSIgIkhUVFAsINC/0L7RgNGCIDgwMDAiCiAgICAgICAgfQogICAgfQoKICAgIHZpZXdzIHsKICAgICAgICBzeXN0ZW1Db250ZXh0IHJyYyAiQ29udGV4dCIgItCU0ZbQsNCz0YDQsNC80LAg0YHQuNGB0YLQtdC80L3QvtCz0L4g0LrQvtC90YLQtdC60YHRgtGDINCG0KEg0YDQtdCw0LHRltC70ZbRgtCw0YbRltC50L3QvtCz0L4g0YbQtdC90YLRgNGDIiB7CiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgICAgICBpbmNsdWRlIGF1dGhvcml0eQogICAgICAgICAgICBhdXRvTGF5b3V0IHRiCiAgICAgICAgfQoKICAgICAgICBjb250YWluZXIgcnJjICJDb250YWluZXJzIiAi0JTRltCw0LPRgNCw0LzQsCDQutC+0L3RgtC10LnQvdC10YDRltCyINCG0KEg0YDQtdCw0LHRltC70ZbRgtCw0YbRltC50L3QvtCz0L4g0YbQtdC90YLRgNGDIiB7CiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgICAgICBleGNsdWRlIHJlbGF0aW9uc2hpcD09bWFpbC0+c3RvcmVrZWVwZXIKICAgICAgICAgICAgYXV0b0xheW91dCB0YgogICAgICAgIH0KCiAgICAgICAgY29tcG9uZW50IGFwaSAiQ29tcG9uZW50cyIgItCU0ZbQsNCz0YDQsNC80LAg0LrQvtC80L/QvtC90LXQvdGC0ZbQsiDQutC+0L3RgtC10LnQvdC10YDQsCDQodC10YDQstC10YDQvdC40LkgQVBJIiB7CiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgICAgICBhdXRvTGF5b3V0IHRiCiAgICAgICAgfQoKICAgICAgICBkeW5hbWljIHJyYyAiVUMxMSIgItCU0LjQvdCw0LzRltGH0L3QsCDQtNGW0LDQs9GA0LDQvNCwIFVDLTExIMKr0JfQsNGE0ZbQutGB0YPQstCw0YLQuCDRgNC10LfRg9C70YzRgtCw0YLQuCDQv9C+0LvRjNC+0YLQvdC+0LPQviDRgtC10YHRgtGDwrsiIHsKICAgICAgICAgICAgcmVoYWIgLT4gd2ViICLQntCx0LjRgNCw0ZQg0L/RgtCw0YXQsCDQuSDQstGW0LTQutGA0LjQstCw0ZQg0YTQvtGA0LzRgyDQv9C+0LvRjNC+0YLQvdC+0LPQviDRgtC10YHRgtGDIgogICAgICAgICAgICB3ZWIgLT4gYXBpICLQl9Cw0L/QuNGC0YPRlCDQstC10YDRgdGW0Y4g0L/RgNC+0YLQtdC30LAg0LIg0LDQtNCw0L/RgtCw0YbRltGXIgogICAgICAgICAgICBhcGkgLT4gZGIgItCn0LjRgtCw0ZQg0LLQtdGA0YHRltGOINC/0YDQvtGC0LXQt9CwINC30ZYg0YHRgtCw0YLRg9GB0L7QvCDCq9CyINCw0LTQsNC/0YLQsNGG0ZbRl8K7IgogICAgICAgICAgICByZWhhYiAtPiB3ZWIgItCS0LLQvtC00LjRgtGMINCy0LjRgdC+0YLRgywg0YLRgNC40LLQsNC70ZbRgdGC0Ywg0ZYg0YHRgtCw0LHRltC70YzQvdGW0YHRgtGMINC/0L7Qu9GM0L7RgtGDIgogICAgICAgICAgICB3ZWIgLT4gYXBpICLQndCw0LTRgdC40LvQsNGUINGA0LXQt9GD0LvRjNGC0LDRgtC4INGC0LXRgdGC0YMg0L3QsCDQv9C10YDQtdCy0ZbRgNC60YMg0Lkg0YDQtdGU0YHRgtGA0LDRhtGW0Y4iCiAgICAgICAgICAgIGFwaSAtPiBkYiAi0JfQsdC10YDRltCz0LDRlCDQv9C+0LvRjNC+0YLQvdC40Lkg0YLQtdGB0YIgKGZsaWdodF90ZXN0KSIKICAgICAgICAgICAgYXBpIC0+IGRiICLQp9C40YLQsNGUINGF0YDQvtC90L7Qu9C+0LPRltGOINCw0LTQsNC/0YLQsNGG0ZbRlyDQstC10YDRgdGW0Zcg0L/RgNC+0YLQtdC30LAiCiAgICAgICAgICAgIGF1dG9MYXlvdXQgbHIKICAgICAgICB9CgogICAgICAgIGRlcGxveW1lbnQgcnJjIHByb2QgIkRlcGxveW1lbnQiICLQlNGW0LDQs9GA0LDQvNCwINGA0L7Qt9Cz0L7RgNGC0LDQvdC90Y8sINGB0LXRgNC10LTQvtCy0LjRidC1IFByb2R1Y3Rpb24iIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIGV4Y2x1ZGUgcmVsYXRpb25zaGlwPT13ZWJJbnN0LT5hcGlJbnN0CiAgICAgICAgICAgIGF1dG9MYXlvdXQgbHIKICAgICAgICB9CgogICAgICAgIHN0eWxlcyB7CiAgICAgICAgICAgIGVsZW1lbnQgIkVsZW1lbnQiIHsKICAgICAgICAgICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJQZXJzb24iIHsKICAgICAgICAgICAgICAgIHNoYXBlIFBlcnNvbgogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjMDg0MjdiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiU29mdHdhcmUgU3lzdGVtIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMxMTY4YmQKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJFeHRlcm5hbCIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjOGI4YjhiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiQ29udGFpbmVyIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICM0MzhkZDUKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJCcm93c2VyIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBXZWJCcm93c2VyCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiRGF0YWJhc2UiIHsKICAgICAgICAgICAgICAgIHNoYXBlIEN5bGluZGVyCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiU3RvcmFnZSIgewogICAgICAgICAgICAgICAgc2hhcGUgRm9sZGVyCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiQ29tcG9uZW50IiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICNiN2Q2ZjQKICAgICAgICAgICAgICAgIGNvbG9yICMwMDAwMDAKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJJbmZyYXN0cnVjdHVyZSBOb2RlIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICNlNWU1ZTUKICAgICAgICAgICAgICAgIGNvbG9yICMwMDAwMDAKICAgICAgICAgICAgfQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIlJlbGF0aW9uc2hpcCIgewogICAgICAgICAgICAgICAgc3R5bGUgZGFzaGVkCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9Cgp9",
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.warning" : "0"
+  },
+  "views" : {
+    "componentViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "containerId" : "12",
+      "description" : "Діаграма компонентів контейнера Серверний API",
+      "elements" : [ {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "13",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "14",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "15",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "16",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "17",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "18",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "19",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "20",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "21",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "22",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "23",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "24",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "25",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "27",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "Components",
+      "name" : "Component View: ІС реабілітаційного центру - Серверний API",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "52"
+      }, {
+        "id" : "53"
+      }, {
+        "id" : "54"
+      }, {
+        "id" : "55"
+      }, {
+        "id" : "56"
+      }, {
+        "id" : "57"
+      }, {
+        "id" : "58"
+      }, {
+        "id" : "59"
+      }, {
+        "id" : "60"
+      }, {
+        "id" : "61"
+      }, {
+        "id" : "62"
+      }, {
+        "id" : "63"
+      }, {
+        "id" : "64"
+      }, {
+        "id" : "65"
+      }, {
+        "id" : "66"
+      }, {
+        "id" : "67"
+      }, {
+        "id" : "68"
+      }, {
+        "id" : "69"
+      }, {
+        "id" : "70"
+      }, {
+        "id" : "71"
+      } ]
+    } ],
+    "configuration" : {
+      "styles" : {
+        "elements" : [ {
+          "shape" : "WebBrowser",
+          "tag" : "Browser"
+        }, {
+          "background" : "#b7d6f4",
+          "color" : "#000000",
+          "tag" : "Component"
+        }, {
+          "background" : "#438dd5",
+          "tag" : "Container"
+        }, {
+          "shape" : "Cylinder",
+          "tag" : "Database"
+        }, {
+          "color" : "#ffffff",
+          "tag" : "Element"
+        }, {
+          "background" : "#8b8b8b",
+          "tag" : "External"
+        }, {
+          "background" : "#e5e5e5",
+          "color" : "#000000",
+          "tag" : "Infrastructure Node"
+        }, {
+          "background" : "#08427b",
+          "shape" : "Person",
+          "tag" : "Person"
+        }, {
+          "background" : "#1168bd",
+          "tag" : "Software System"
+        }, {
+          "shape" : "Folder",
+          "tag" : "Storage"
+        } ],
+        "relationships" : [ {
+          "style" : "Dashed",
+          "tag" : "Relationship"
+        } ]
+      },
+      "terminology" : { }
+    },
+    "containerViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Діаграма контейнерів ІС реабілітаційного центру",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "12",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "26",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "27",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "28",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "Containers",
+      "name" : "Container View: ІС реабілітаційного центру",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "39"
+      }, {
+        "id" : "40"
+      }, {
+        "id" : "41"
+      }, {
+        "id" : "42"
+      }, {
+        "id" : "43"
+      }, {
+        "id" : "44"
+      }, {
+        "id" : "45"
+      }, {
+        "id" : "46"
+      }, {
+        "id" : "47"
+      }, {
+        "id" : "48"
+      }, {
+        "id" : "49"
+      }, {
+        "id" : "50"
+      }, {
+        "id" : "51"
+      } ],
+      "softwareSystemId" : "10"
+    } ],
+    "deploymentViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Діаграма розгортання, середовище Production",
+      "elements" : [ {
+        "id" : "72",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "73",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "74",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "75",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "76",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "77",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "79",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "80",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "81",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "84",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "85",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "environment" : "Production",
+      "key" : "Deployment",
+      "name" : "Deployment View: ІС реабілітаційного центру - Production",
+      "order" : 5,
+      "relationships" : [ {
+        "id" : "82"
+      }, {
+        "id" : "83"
+      }, {
+        "id" : "86"
+      }, {
+        "id" : "87"
+      }, {
+        "id" : "88"
+      } ],
+      "softwareSystemId" : "10"
+    } ],
+    "dynamicViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Динамічна діаграма UC-11 «Зафіксувати результати польотного тесту»",
+      "elementId" : "10",
+      "elements" : [ {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "12",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "27",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalBoundariesVisible" : false,
+      "key" : "UC11",
+      "name" : "Dynamic View: ІС реабілітаційного центру",
+      "order" : 4,
+      "relationships" : [ {
+        "description" : "Обирає птаха й відкриває форму польотного тесту",
+        "id" : "41",
+        "order" : "1",
+        "response" : false
+      }, {
+        "description" : "Запитує версію протеза в адаптації",
+        "id" : "45",
+        "order" : "2",
+        "response" : false
+      }, {
+        "description" : "Читає версію протеза зі статусом «в адаптації»",
+        "id" : "46",
+        "order" : "3",
+        "response" : false
+      }, {
+        "description" : "Вводить висоту, тривалість і стабільність польоту",
+        "id" : "41",
+        "order" : "4",
+        "response" : false
+      }, {
+        "description" : "Надсилає результати тесту на перевірку й реєстрацію",
+        "id" : "45",
+        "order" : "5",
+        "response" : false
+      }, {
+        "description" : "Зберігає польотний тест (flight_test)",
+        "id" : "46",
+        "order" : "6",
+        "response" : false
+      }, {
+        "description" : "Читає хронологію адаптації версії протеза",
+        "id" : "46",
+        "order" : "7",
+        "response" : false
+      } ]
+    } ],
+    "systemContextViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Діаграма системного контексту ІС реабілітаційного центру",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "10",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "Context",
+      "name" : "System Context View: ІС реабілітаційного центру",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "29"
+      }, {
+        "id" : "30"
+      }, {
+        "id" : "31"
+      }, {
+        "id" : "32"
+      }, {
+        "id" : "33"
+      }, {
+        "id" : "34"
+      }, {
+        "id" : "35"
+      }, {
+        "id" : "36"
+      }, {
+        "id" : "37"
+      }, {
+        "id" : "38"
+      } ],
+      "softwareSystemId" : "10"
+    } ]
+  }
+}
