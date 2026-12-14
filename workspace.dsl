@@ -54,6 +54,7 @@ workspace "ІС реабілітаційного центру хижих пта�
         vet -> web "Реєструє птахів і огляди, фіксує рішення комісії, переглядає прогноз" "HTTPS"
         engineer -> web "Веде версії протезів і примірки" "HTTPS"
         rehab -> web "Фіксує тренування й польотні тести" "HTTPS"
+        web -> rehab "Показує підтвердження та хронологію адаптації" "HTTPS"
         storekeeper -> web "Веде облік партій матеріалів" "HTTPS"
         admin -> web "Керує записами, переглядає зведену статистику" "HTTPS"
         director -> web "Переглядає зведену статистику, формує звіт" "HTTPS"
@@ -116,6 +117,7 @@ workspace "ІС реабілітаційного центру хижих пта�
         container rrc "Containers" "Діаграма контейнерів ІС реабілітаційного центру" {
             include *
             exclude relationship==mail->storekeeper
+            exclude relationship==web->rehab
             autoLayout tb
         }
         component api "Components" "Діаграма компонентів контейнера Серверний API" {
@@ -130,6 +132,7 @@ workspace "ІС реабілітаційного центру хижих пта�
             web -> api "Надсилає результати тесту на перевірку й реєстрацію"
             api -> db "Зберігає польотний тест (flight_test)"
             api -> db "Читає хронологію адаптації версії протеза"
+            web -> rehab "Показує підтвердження й хронологію адаптації"
             autoLayout lr
         }
         deployment rrc prod "Deployment" "Діаграма розгортання, середовище Production" {
