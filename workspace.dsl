@@ -167,6 +167,9 @@ workspace "ІС реабілітаційного центру хижих пта�
                 background #b7d6f4
                 color #000000
             }
+            element "Deployment Node" {
+                color #000000
+            }
             element "Infrastructure Node" {
                 background #e5e5e5
                 color #000000
